@@ -19,7 +19,11 @@ import java.util.stream.Collectors;
 public class DatabaseConnectionHelper {
     private static final Logger logger = LoggerFactory.getLogger(DatabaseConnectionHelper.class);
     private static final String DB_DIR = "db";
-    private static final String DB_URL = "jdbc:sqlite:" + DB_DIR + "/stockpilot.db";
+    private static String dbUrl = "jdbc:sqlite:" + DB_DIR + "/stockpilot.db";
+
+    public static void setDbUrl(String newUrl) {
+        dbUrl = newUrl;
+    }
 
     static {
         try {
@@ -37,7 +41,7 @@ public class DatabaseConnectionHelper {
     }
 
     public static Connection getConnection() throws SQLException {
-        Connection conn = DriverManager.getConnection(DB_URL);
+        Connection conn = DriverManager.getConnection(dbUrl);
         // Explicitly enable foreign keys for SQLite connection
         try (Statement stmt = conn.createStatement()) {
             stmt.execute("PRAGMA foreign_keys = ON;");

@@ -40,6 +40,8 @@ public class StockPilotTest {
 
     @BeforeEach
     void setUp() throws Exception {
+        // Force tests to run against a separate test database
+        DatabaseConnectionHelper.setDbUrl("jdbc:sqlite:db/stockpilot_test.db");
         // Initialize H2/SQLite db layout
         DatabaseConnectionHelper.initializeDatabase();
         
