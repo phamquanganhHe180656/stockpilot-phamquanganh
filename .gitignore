@@ -31,3 +31,6 @@ dependency-reduced-pom.xml
 db/
 *.db
 
+# Local logs and output directories
+logs/
+output/
