@@ -33,7 +33,7 @@ public class FlashSaleSimulator {
     }
 
     public void runSimulation(boolean useLock) {
-        logger.info("Starting Flash Sale Simulation (useLock = {})...", useLock);
+        System.out.println("Starting Flash Sale Simulation (useLock = " + useLock + ")...");
         
         // 1. Prepare Product FSH-9999 with stock = 10
         String sku = "FSH-9999";
@@ -48,7 +48,7 @@ public class FlashSaleSimulator {
         }
 
         final Long productId = product.getId();
-        logger.info("Prepared product {} with stock = 10", sku);
+        System.out.println("Prepared product " + sku + " with stock = 10");
 
         // 2. Prepare 20 Customers for checkout
         List<Long> customerIds = new ArrayList<>();
@@ -81,7 +81,7 @@ public class FlashSaleSimulator {
                     List<OrderItem> items = Collections.singletonList(new OrderItem(productId, 1, BigDecimal.valueOf(99.00)));
                     orderService.placeOrder(customerId, items, new NoDiscount(), useLock);
                     successCount.incrementAndGet();
-                    logger.info("SUCCESS: Order placed for customer ID {}", customerId);
+                    System.out.println("SUCCESS: Order placed for customer ID " + customerId);
                 } catch (InsufficientStockException e) {
                     outOfStockCount.incrementAndGet();
                     logger.warn("REJECTED: Out of stock for customer ID {}", customerId);
@@ -104,17 +104,17 @@ public class FlashSaleSimulator {
         // Fetch final product stock
         Product finalProduct = productService.getProductById(productId);
 
-        logger.info("==================================================");
-        logger.info("             FLASH SALE SIMULATION RESULTS        ");
-        logger.info("==================================================");
-        logger.info("Mode:                {}", useLock ? "SYNCHRONIZED (Java Lock)" : "UNSYNCHRONIZED (Concurrent)");
-        logger.info("Duration:            {} ms", duration);
-        logger.info("Successful Orders:   {}", successCount.get());
-        logger.info("Out of Stock:        {}", outOfStockCount.get());
-        logger.info("DB Lock/Conflicts:   {}", dbConflictCount.get());
-        logger.info("Initial Stock:       10");
-        logger.info("Final Stock:         {}", finalProduct.getStockQuantity());
-        logger.info("Oversold count:      {}", Math.max(0, 10 - successCount.get() - finalProduct.getStockQuantity()));
-        logger.info("==================================================");
+        System.out.println("==================================================");
+        System.out.println("             FLASH SALE SIMULATION RESULTS        ");
+        System.out.println("==================================================");
+        System.out.println("Mode:                " + (useLock ? "SYNCHRONIZED (Java Lock)" : "UNSYNCHRONIZED (Concurrent)"));
+        System.out.println("Duration:            " + duration + " ms");
+        System.out.println("Successful Orders:   " + successCount.get());
+        System.out.println("Out of Stock:        " + outOfStockCount.get());
+        System.out.println("DB Lock/Conflicts:   " + dbConflictCount.get());
+        System.out.println("Initial Stock:       10");
+        System.out.println("Final Stock:         " + finalProduct.getStockQuantity());
+        System.out.println("Oversold count:      " + Math.max(0, 10 - successCount.get() - finalProduct.getStockQuantity()));
+        System.out.println("==================================================");
     }
 }
