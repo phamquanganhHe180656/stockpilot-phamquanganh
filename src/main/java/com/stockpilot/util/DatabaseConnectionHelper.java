@@ -26,7 +26,7 @@ public class DatabaseConnectionHelper {
             // Ensure the db directory exists
             Files.createDirectories(Paths.get(DB_DIR));
             // Load the SQLite JDBC driver
-            Class.forName("org.xerial.sqlite-jdbc");
+            Class.forName("org.sqlite.JDBC");
         } catch (IOException e) {
             logger.error("Failed to create database directory", e);
             throw new DataAccessException("Could not initialize database directory", e);
